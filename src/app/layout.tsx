@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -14,10 +14,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'AurumTracker - Goldpreis & Silberkurs in Echtzeit',
-  description: 'Aktuelle Goldpreise, Silberkurse và Finanzberichte dành cho thị trường Đức. Live-Charts, Analysen và News zu Edelmetallen.',
+  description: 'Aktuelle Goldpreise, Silberkurse und Finanzberichte für den deutschen Markt. Live-Charts, Analysen und News zu Edelmetallen.',
   keywords: 'Goldpreis, Goldkurs, Silberpreis, Edelmetalle, Finanznachrichten, Gold Chart',
   authors: [{ name: 'AurumTracker Team' }],
-  viewport: 'width=device-width, initial-scale=1',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -26,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="de">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
